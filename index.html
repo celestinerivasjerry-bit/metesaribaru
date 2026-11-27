@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METE SARI BARU | Kacang Mete Goreng Khas Wonogiri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        @keyframes goldShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .text-gold-shimmer {
+            background: linear-gradient(110deg, #5C3A21 20%, #D97706 42%, #F59E0B 50%, #D97706 58%, #5C3A21 80%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 4.5s linear infinite;
+        }
+
+        @keyframes heroReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(28px);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+        .hero-animate {
+            opacity: 0;
+            animation: heroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.22s; }
+        .delay-300 { animation-delay: 0.36s; }
+        .delay-400 { animation-delay: 0.5s; }
+        .delay-500 { animation-delay: 0.65s; }
+
+        @keyframes wordFlipIn {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.96);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        @keyframes wordFlipOut {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-14px) scale(0.96);
+                filter: blur(4px);
+            }
+        }
+        .word-enter {
+            display: inline-block;
+            animation: wordFlipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .word-exit {
+            display: inline-block;
+            animation: wordFlipOut 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 32s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(6deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(12px) rotate(-6deg); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+        .animate-float-reverse {
+            animation: floatReverse 6.5s ease-in-out infinite;
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-32px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(32px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .is-visible {
+            opacity: 1 !important;
+            transform: translate(0, 0) scale(1) !important;
+        }
+
+        @keyframes cardPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .card-pop-in {
+            opacity: 0;
+            animation: cardPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .product-card {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .product-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-22deg);
+            transition: left 0.75s ease;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .product-card:hover::after {
+            left: 160%;
+        }
+
+        @keyframes softPulseGreen {
+            0%, 100% { box-shadow: 0 10px 25px -5px rgba(21, 128, 61, 0.35), 0 0 0 0 rgba(21, 128, 61, 0.4); }
+            50% { box-shadow: 0 14px 30px -5px rgba(21, 128, 61, 0.45), 0 0 0 8px rgba(21, 128, 61, 0); }
+        }
+        .btn-pulse-wa {
+            animation: softPulseGreen 2.8s infinite;
+        }
+
+        @keyframes modalSpring {
+            0% { opacity: 0; transform: scale(0.88) translateY(16px); }
+            70% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-spring-enter {
+            animation: modalSpring 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFFDF8',
+                        creamDark: '#F7F1E3',
+                        roast: '#5C3A21',
+                        roastLight: '#7A5133',
+                        caramel: '#D97706',
+                        caramelHover: '#B45309',
+                        leaf: '#15803D',
+                        leafHover: '#166534',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 14px 35px -5px rgba(92, 58, 33, 0.12)',
+                        'card': '0 4px 20px -2px rgba(92, 58, 33, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-roast font-sans antialiased selection:bg-caramel selection:text-white overflow-x-hidden">
+
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-roast/10 transition-all">
+        <div class="w-full h-1 bg-roast/5 overflow-hidden">
+            <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-roast via-caramel to-leaf transition-all duration-100 ease-out"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-caramel to-roast flex items-center justify-center text-white shadow-md group-hover:scale-105 group-hover:rotate-3 transition-all duration-300">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M44.5,12.2C36.8,7.8,24.4,9.6,17.2,17.5C9.5,26,9.2,40.4,17.4,49.3c6.8,7.4,18.2,9.2,26.8,3.6c4.9-3.2,7.1-9.4,4.2-14.6c-2.3-4.1-7.4-5.2-11.2-2.7c-2.6,1.7-5.8,2.1-8.5,0.6c-3.9-2.2-5.1-7.4-2.7-11.3c2.4-3.9,7.3-5.2,11.3-3.1c4.5,2.4,10.1,0.5,12.1-4.2C51.1,13.5,48.3,14.4,44.5,12.2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-gold-shimmer block leading-none">METE SARI BARU</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-caramel">Khas Wonogiri</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-roast/80">
+                    <a href="#beranda" class="relative py-1 hover:text-caramel transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-caramel hover:after:w-full after:transition-all">Beranda</a>
+                    <a href="#keunggulan" class="relative py-1 hover:text-caramel transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-caramel hover:after:w-full after:transition-all">Keunggulan</a>
+                    <a href="#katalog" class="relative py-1 hover:text-caramel transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-caramel hover:after:w-full after:transition-all">Katalog Produk</a>
+                    <a href="#kontak" class="relative py-1 hover:text-caramel transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-caramel hover:after:w-full after:transition-all">Kontak & Toko</a>
+                </nav>
+
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="https://shopee.co.id/metesaribaru91" target="_blank" rel="noopener noreferrer" 
+                       class="px-4 py-2.5 rounded-xl bg-caramel/10 text-caramel hover:bg-caramel hover:text-white font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Shopee</span>
+                    </a>
+                    <a href="https://wa.me/6281226884506?text=Halo%20Mete%20Sari%20Baru%2C%20saya%20ingin%20bertanya%20tentang%20produk%20kacang%20metenya." target="_blank" rel="noopener noreferrer"
+                       class="px-4 py-2.5 rounded-xl bg-leaf hover:bg-leafHover text-white font-semibold text-sm shadow-sm transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Pesan WA</span>
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-roast hover:bg-creamDark transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-roast/10 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#beranda" class="block py-2.5 px-3 rounded-xl font-semibold text-roast hover:bg-creamDark">Beranda</a>
+            <a href="#keunggulan" class="block py-2.5 px-3 rounded-xl font-semibold text-roast hover:bg-creamDark">Keunggulan Kami</a>
+            <a href="#katalog" class="block py-2.5 px-3 rounded-xl font-semibold text-roast hover:bg-creamDark">Katalog Varian Produk</a>
+            <a href="#kontak" class="block py-2.5 px-3 rounded-xl font-semibold text-roast hover:bg-creamDark">Kontak & Sosial Media</a>
+            <div class="pt-2 grid grid-cols-2 gap-3">
+                <a href="https://wa.me/6281226884506" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-leaf text-white font-semibold text-sm text-center flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="https://shopee.co.id/metesaribaru91" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-caramel text-white font-semibold text-sm text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i> Shopee
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="beranda" class="relative overflow-hidden pt-10 pb-16 lg:pt-20 lg:pb-24">
+        <div data-parallax="0.03" class="parallax-el absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 bg-caramel/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div data-parallax="-0.03" class="parallax-el absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-96 h-96 bg-leaf/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div data-parallax="0.05" class="parallax-el hidden lg:flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-100/80 border border-caramel/20 shadow-sm text-2xl absolute top-16 left-[48%] animate-float-slow pointer-events-none select-none">
+            🥜
+        </div>
+        <div data-parallax="-0.04" class="parallax-el hidden lg:flex items-center justify-center w-11 h-11 rounded-full bg-leaf/15 border border-leaf/20 shadow-sm text-xl absolute bottom-20 left-[44%] animate-float-reverse pointer-events-none select-none">
+            🌿
+        </div>
+        <div data-parallax="0.06" class="parallax-el hidden xl:flex items-center justify-center w-10 h-10 rounded-xl bg-yellow-100/80 border border-amber-300/40 shadow-sm text-lg absolute top-24 right-10 animate-float-reverse pointer-events-none select-none">
+            ✨
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="hero-animate delay-100 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-creamDark border border-caramel/20 text-roast text-xs sm:text-sm font-semibold shadow-2xs">
+                        <span class="w-2 h-2 rounded-full bg-leaf animate-ping"></span>
+                        <span>100% Kacang Mete Pilihan Asli Wonogiri</span>
+                    </div>
+
+                    <h1 class="hero-animate delay-200 font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-roast leading-[1.15]">
+                        Kacang Mete Goreng <span class="text-caramel italic">Khas Wonogiri</span> — 
+                        <span class="block sm:inline mt-1 sm:mt-0">
+                            <span id="rotating-highlight" class="word-enter text-leaf underline decoration-caramel/40 decoration-wavy underline-offset-8">Renyah Gurih</span>
+                        </span>
+                    </h1>
+
+                    <p class="hero-animate delay-300 text-base sm:text-lg text-roast/80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Selamat datang di <strong class="text-gold-shimmer font-extrabold">METE SARI BARU</strong>. Kami menghadirkan biji kacang mete pilihan terbaik langsung dari tanah Wonogiri, diolah secara higienis dengan racikan bumbu istimewa hingga menghasilkan tekstur renyah sempurna di setiap gigitan.
+                    </p>
+
+                    <div class="hero-animate delay-400 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/6281226884506?text=Halo%20METE%20SARI%20BARU%2C%20saya%20tertarik%20untuk%20memesan%20kacang%20mete%20khas%20Wonogiri." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn-pulse-wa w-full sm:w-auto px-7 py-4 rounded-2xl bg-leaf hover:bg-leafHover text-white font-bold text-base hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Pesan via WhatsApp</span>
+                        </a>
+
+                        <a href="https://shopee.co.id/metesaribaru91" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-caramel hover:bg-caramelHover text-white font-bold text-base shadow-lg shadow-caramel/25 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-store text-lg"></i>
+                            <span>Belanja di Shopee</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-animate delay-500 pt-6 grid grid-cols-3 gap-4 border-t border-roast/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-roast">9+</p>
+                            <p class="text-xs sm:text-sm text-roast/70">Varian Mete Unik</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-caramel">100%</p>
+                            <p class="text-xs sm:text-sm text-roast/70">Asli Wonogiri</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-leaf">Higienis</p>
+                            <p class="text-xs sm:text-sm text-roast/70">Renyah & Fresh</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 hero-animate delay-300">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="rounded-3xl bg-gradient-to-br from-creamDark via-white to-amber-50 p-6 sm:p-8 border border-caramel/20 shadow-soft relative overflow-hidden group hover:shadow-xl transition-all duration-500">
+                            <div class="flex justify-between items-center mb-6">
+                                <span class="px-3.5 py-1.5 rounded-full bg-roast text-cream text-xs font-bold tracking-wide">
+                                    BEST SELLER WONOGIRI
+                                </span>
+                                <span class="text-caramel font-bold text-sm flex items-center gap-1">
+                                    <i class="fa-solid fa-star animate-spin" style="animation-duration: 9s;"></i> Kualitas Premium
+                                </span>
+                            </div>
+
+                            <div class="relative w-full aspect-square rounded-2xl bg-gradient-to-b from-amber-100/70 to-orange-100/40 flex flex-col items-center justify-center p-6 mb-6 border border-amber-200/60 overflow-hidden">
+                                <svg class="w-44 h-44 sm:w-52 sm:h-52 drop-shadow-md animate-float-slow" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M25,110 C25,155 60,175 100,175 C140,175 175,155 175,110 Z" fill="#5C3A21"/>
+                                    <ellipse cx="100" cy="110" rx="75" ry="18" fill="#7A5133"/>
+                                    <ellipse cx="100" cy="112" rx="68" ry="14" fill="#3E2514"/>
+                                    <g transform="translate(55, 78) rotate(-15)">
+                                        <path d="M22,4 C12,0 2,7 1,18 C0,29 9,38 20,37 C27,36 31,30 28,24 C25,19 19,20 16,16 C13,12 18,7 22,4 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+                                    </g>
+                                    <g transform="translate(95, 72) rotate(25)">
+                                        <path d="M22,4 C12,0 2,7 1,18 C0,29 9,38 20,37 C27,36 31,30 28,24 C25,19 19,20 16,16 C13,12 18,7 22,4 Z" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+                                    </g>
+                                    <g transform="translate(125, 82) rotate(55)">
+                                        <path d="M22,4 C12,0 2,7 1,18 C0,29 9,38 20,37 C27,36 31,30 28,24 C25,19 19,20 16,16 C13,12 18,7 22,4 Z" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+                                    </g>
+                                    <g transform="translate(75, 88) rotate(10)">
+                                        <path d="M24,4 C13,0 2,8 1,19 C0,31 10,40 22,39 C29,38 33,31 30,25 C27,20 20,21 17,17 C14,13 19,7 24,4 Z" fill="#FCD34D" stroke="#B45309" stroke-width="2"/>
+                                    </g>
+                                    <g transform="translate(105, 92) rotate(-35)">
+                                        <path d="M22,4 C12,0 2,7 1,18 C0,29 9,38 20,37 C27,36 31,30 28,24 C25,19 19,20 16,16 C13,12 18,7 22,4 Z" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>
+                                    </g>
+                                    <path d="M148,68 C162,55 178,60 175,75 C172,88 155,86 148,68 Z" fill="#15803D"/>
+                                    <path d="M148,68 L168,72" stroke="#DCFCE7" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                <span class="mt-2 text-xs font-bold uppercase tracking-wider text-roast/70 bg-white/90 px-3.5 py-1 rounded-full shadow-2xs">
+                                    Gurih • Renyah • Tidak Berminyak
+                                </span>
+                            </div>
+
+                            <div class="space-y-2">
+                                <p class="text-xs font-bold uppercase tracking-wider text-roast/60">Varian Favorit Pelanggan:</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-xl bg-amber-100 text-roast text-xs font-semibold hover:scale-105 transition-transform cursor-default">🥜 Mete Ori</span>
+                                    <span class="px-3 py-1 rounded-xl bg-red-100 text-red-900 text-xs font-semibold hover:scale-105 transition-transform cursor-default">🌶️ Pedas Manis</span>
+                                    <span class="px-3 py-1 rounded-xl bg-yellow-100 text-yellow-900 text-xs font-semibold hover:scale-105 transition-transform cursor-default">🍈 Durian</span>
+                                    <span class="px-3 py-1 rounded-xl bg-amber-900/10 text-roast text-xs font-semibold hover:scale-105 transition-transform cursor-default">🍫 Coklat</span>
+                                    <span class="px-3 py-1 rounded-xl bg-pink-100 text-pink-900 text-xs font-semibold hover:scale-105 transition-transform cursor-default">🍓 Mix Buah</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-wrapper bg-roast text-amber-200 py-3.5 border-y border-caramel/30 overflow-hidden select-none shadow-inner">
+        <div class="animate-marquee flex items-center gap-8 text-xs sm:text-sm font-bold tracking-widest uppercase">
+            <span class="flex items-center gap-8">
+                <span>★ METE ORI</span>
+                <span class="text-white">★ METE PEDAS MANIS</span>
+                <span>★ METE DURIAN</span>
+                <span class="text-white">★ METE MIX BUAH</span>
+                <span>★ METE COKLAT</span>
+                <span class="text-white">★ METE STRAWBERRY</span>
+                <span>★ METE ANGGUR</span>
+                <span class="text-white">★ METE BLUEBERRY</span>
+                <span>★ METE MELON</span>
+                <span class="text-emerald-300">★ KACANG ALMOND</span>
+                <span class="text-white">★ KURMA PILIHAN</span>
+                <span class="text-emerald-300">★ KACANG PISTACHIO</span>
+                <span class="text-rose-300">★ GARAM HIMALAYAN</span>
+            </span>
+            <span class="flex items-center gap-8 pl-8" aria-hidden="true">
+                <span>★ METE ORI</span>
+                <span class="text-white">★ METE PEDAS MANIS</span>
+                <span>★ METE DURIAN</span>
+                <span class="text-white">★ METE MIX BUAH</span>
+                <span>★ METE COKLAT</span>
+                <span class="text-white">★ METE STRAWBERRY</span>
+                <span>★ METE ANGGUR</span>
+                <span class="text-white">★ METE BLUEBERRY</span>
+                <span>★ METE MELON</span>
+                <span class="text-emerald-300">★ KACANG ALMOND</span>
+                <span class="text-white">★ KURMA PILIHAN</span>
+                <span class="text-emerald-300">★ KACANG PISTACHIO</span>
+                <span class="text-rose-300">★ GARAM HIMALAYAN</span>
+            </span>
+        </div>
+    </div>
+
+    <section id="keunggulan" class="py-16 bg-creamDark/60 border-b border-roast/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal-up text-center max-w-2xl mx-auto mb-12">
+                <span class="text-caramel font-bold text-xs uppercase tracking-widest">Mengapa Memilih Kami?</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-roast mt-2">Keistimewaan METE SARI BARU</h2>
+                <p class="text-roast/75 mt-3 text-sm sm:text-base">
+                    Setiap kemasan diracik sepenuh hati untuk menjaga cita rasa autentik kacang mete terbaik dari Wonogiri.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="reveal-up bg-cream p-7 rounded-3xl border border-roast/10 shadow-card hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 group" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-caramel/15 text-caramel flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-roast mb-2">Asli Wonogiri Pilihan</h3>
+                    <p class="text-sm text-roast/80 leading-relaxed">
+                        Menggunakan biji kacang mete panen pilihan khas Wonogiri yang terkenal berukuran utuh, padat, manis alami, dan gurih.
+                    </p>
+                </div>
+
+                <div class="reveal-up bg-cream p-7 rounded-3xl border border-roast/10 shadow-card hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 group" style="transition-delay: 220ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-leaf/15 text-leaf flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-roast mb-2">Varian Rasa Unik & Lengkap</h3>
+                    <p class="text-sm text-roast/80 leading-relaxed">
+                        Tidak hanya rasa original dan pedas manis, tersedia juga inovasi balutan rasa buah segar (Durian, Strawberry, Anggur, Blueberry, Melon) hingga Coklat.
+                    </p>
+                </div>
+
+                <div class="reveal-up bg-cream p-7 rounded-3xl border border-roast/10 shadow-card hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 group" style="transition-delay: 340ms;">
+                    <div class="w-14 h-14 rounded-2xl bg-roast/10 text-roast flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-roast mb-2">Pas untuk Camilan & Oleh-Oleh</h3>
+                    <p class="text-sm text-roast/80 leading-relaxed">
+                        Cocok dinikmati sebagai camilan harian keluarga, suguhan istimewa saat hari raya & tamu, maupun buah tangan khas Wonogiri.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="katalog" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="reveal-up text-center max-w-3xl mx-auto mb-10">
+                <span class="text-leaf font-bold text-xs uppercase tracking-widest">Pilihan Terlengkap</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-roast mt-2">Katalog Produk METE SARI BARU</h2>
+                <p class="text-roast/75 mt-3 text-sm sm:text-base">
+                    Temukan 9 varian kacang mete goreng renyah serta aneka kacang premium dan produk sehat pilihan lainnya.
+                </p>
+            </div>
+
+            <div class="reveal-up bg-creamDark/80 p-4 sm:p-5 rounded-3xl border border-roast/10 mb-8 space-y-4">
+                <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
+                    
+                    <div id="filter-container" class="flex flex-wrap gap-2">
+                        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-roast text-white transition-all duration-300 cursor-pointer">
+                            Semua Produk (13)
+                        </button>
+                        <button data-filter="klasik" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-roast hover:bg-caramel/10 border border-roast/10 transition-all duration-300 cursor-pointer">
+                            Mete Klasik & Coklat
+                        </button>
+                        <button data-filter="buah" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-roast hover:bg-caramel/10 border border-roast/10 transition-all duration-300 cursor-pointer">
+                            Mete Rasa Buah
+                        </button>
+                        <button data-filter="lainnya" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-roast hover:bg-caramel/10 border border-roast/10 transition-all duration-300 cursor-pointer">
+                            Kacang & Oleh-Oleh Lainnya
+                        </button>
+                    </div>
+
+                    <div class="relative w-full lg:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-roast/40 text-sm"></i>
+                        <input type="text" id="search-input" placeholder="Cari varian (misal: Durian, Almond)..." 
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-roast/15 text-sm text-roast placeholder:text-roast/40 focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20 transition-all">
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal-scale mb-10 rounded-2xl bg-gradient-to-r from-amber-500/15 via-caramel/15 to-orange-500/15 border border-caramel/30 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5 text-center sm:text-left">
+                    <div class="w-11 h-11 rounded-xl bg-caramel text-white flex items-center justify-center shrink-0 text-lg shadow-sm animate-bounce" style="animation-duration: 2.5s;">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-roast text-sm sm:text-base">Cek Ukuran Kemasan & Harga Promo Terbaru di Shopee!</h4>
+                        <p class="text-xs sm:text-sm text-roast/80">
+                            Katalog lengkap beserta pilihan berat kemasan (gramasi), promo gratis ongkir, dan checkout instan tersedia di toko resmi kami.
+                        </p>
+                    </div>
+                </div>
+                <a href="https://shopee.co.id/metesaribaru91" target="_blank" rel="noopener noreferrer"
+                   class="shrink-0 px-5 py-2.5 rounded-xl bg-caramel hover:bg-caramelHover text-white font-bold text-xs sm:text-sm shadow-sm hover:scale-105 transition-all flex items-center gap-2">
+                    <span>Kunjungi Shopee</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            </div>
+
+            <div id="empty-state" class="hidden text-center py-16 bg-creamDark/40 rounded-3xl border border-dashed border-roast/20">
+                <div class="text-4xl mb-3 animate-bounce">🔍</div>
+                <h3 class="font-serif text-xl font-bold text-roast">Varian tidak ditemukan</h3>
+                <p class="text-sm text-roast/70 mt-1 mb-4">Coba kata kunci lain atau tampilkan semua produk kami.</p>
+                <button id="reset-filter-btn" class="px-5 py-2.5 rounded-xl bg-roast text-white text-sm font-semibold hover:bg-roastLight transition-colors cursor-pointer">
+                    Tampilkan Semua Produk
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="kontak" class="py-16 sm:py-20 bg-roast text-cream relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#FFFDF8 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <div class="reveal-left lg:col-span-5 space-y-4 text-center lg:text-left">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-caramel/20 text-amber-300 text-xs font-bold uppercase tracking-widest">
+                        Hubungi & Ikuti Kami
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
+                        Siap Memesan Oleh-Oleh Khas Wonogiri?
+                    </h2>
+                    <p class="text-cream/80 text-sm sm:text-base leading-relaxed">
+                        Kami melayani pemesanan eceran, paket hampers/suguhan, maupun pembelian grosir. Hubungi admin kami via WhatsApp atau kunjungi akun resmi media sosial dan marketplace <strong class="text-amber-300">METE SARI BARU</strong>.
+                    </p>
+                </div>
+
+                <div class="reveal-right lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    
+                    <a href="https://wa.me/6281226884506?text=Halo%20METE%20SARI%20BARU%2C%20saya%20ingin%20bertanya%20seputar%20produk%20dan%20pemesanan." 
+                       target="_blank" rel="noopener noreferrer"
+                       class="group p-5 rounded-2xl bg-white/10 hover:bg-leaf border border-white/15 hover:-translate-y-1 transition-all duration-300 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-leaf group-hover:bg-white text-white group-hover:text-leaf flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-all">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold text-cream/70 group-hover:text-white/90">WhatsApp Admin</p>
+                            <p class="font-bold text-base text-white truncate">0812-2688-4506</p>
+                            <span class="text-xs text-amber-300 group-hover:text-white underline inline-flex items-center gap-1">
+                                Chat Sekarang <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="https://shopee.co.id/metesaribaru91" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="group p-5 rounded-2xl bg-white/10 hover:bg-caramel border border-white/15 hover:-translate-y-1 transition-all duration-300 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-caramel group-hover:bg-white text-white group-hover:text-caramel flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-all">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold text-cream/70 group-hover:text-white/90">Official Shopee</p>
+                            <p class="font-bold text-base text-white truncate">metesaribaru91</p>
+                            <span class="text-xs text-amber-300 group-hover:text-white underline inline-flex items-center gap-1">
+                                Lihat Katalog Lengkap <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@metesaribaruwonogiri" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="group p-5 rounded-2xl bg-white/10 hover:bg-neutral-900 border border-white/15 hover:-translate-y-1 transition-all duration-300 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-neutral-900 group-hover:bg-white text-white group-hover:text-neutral-900 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-all">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold text-cream/70 group-hover:text-white/90">TikTok Resmi</p>
+                            <p class="font-bold text-base text-white truncate">@metesaribaruwonogiri</p>
+                            <span class="text-xs text-amber-300 group-hover:text-white underline inline-flex items-center gap-1">
+                                Tonton Video Produk <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="https://instagram.com/mete_saribaru_wonogiri" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="group p-5 rounded-2xl bg-white/10 hover:bg-pink-600 border border-white/15 hover:-translate-y-1 transition-all duration-300 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 group-hover:bg-none group-hover:bg-white text-white group-hover:text-pink-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-all">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold text-cream/70 group-hover:text-white/90">Instagram</p>
+                            <p class="font-bold text-base text-white truncate">@mete_saribaru_wonogiri</p>
+                            <span class="text-xs text-amber-300 group-hover:text-white underline inline-flex items-center gap-1">
+                                Ikuti Update Terbaru <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#452A17] text-cream/70 py-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-serif font-bold text-white text-base">METE SARI BARU</span>
+                <span>• Kacang Mete Goreng Khas Wonogiri</span>
+            </div>
+            <p class="text-center sm:text-right">
+                &copy; 2026 METE SARI BARU Wonogiri. Seluruh Hak Cipta Dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6281226884506?text=Halo%20METE%20SARI%20BARU%2C%20saya%20ingin%20pesan%20produk%20kacang%20mete." 
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chat WhatsApp METE SARI BARU"
+       class="btn-pulse-wa fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-leaf hover:bg-leafHover text-white px-4 py-3.5 rounded-full hover:scale-105 transition-all group">
+        <i class="fa-brands fa-whatsapp text-2xl group-hover:rotate-12 transition-transform"></i>
+        <span class="font-bold text-sm hidden sm:inline">Chat Admin WA</span>
+    </a>
+
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-roast/60 backdrop-blur-sm transition-opacity duration-300">
+        <div id="modal-card-content" class="bg-cream rounded-3xl max-w-md w-full p-6 sm:p-7 border border-roast/15 shadow-2xl relative">
+            <button id="close-modal-btn" aria-label="Tutup Detail" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-creamDark hover:bg-roast hover:text-white text-roast flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3"></div>
+            
+            <div id="modal-visual" class="w-full h-36 rounded-2xl flex items-center justify-center text-6xl mb-4 border border-roast/10"></div>
+
+            <h3 id="modal-title" class="font-serif text-2xl font-bold text-roast"></h3>
+            <p id="modal-desc" class="text-sm text-roast/80 mt-2 leading-relaxed"></p>
+
+            <div class="mt-4 p-3.5 rounded-2xl bg-creamDark/80 border border-roast/10 text-xs text-roast/80 space-y-1">
+                <p class="font-bold text-roast flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-info text-caramel"></i> Informasi Kemasan & Harga:
+                </p>
+                <p>Tersedia berbagai pilihan berat kemasan. Cek harga & stok terupdate langsung di Shopee atau tanyakan admin via WhatsApp.</p>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+                   class="py-3 px-4 rounded-xl bg-leaf hover:bg-leafHover text-white font-bold text-sm text-center flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Pesan via WA</span>
+                </a>
+                <a href="https://shopee.co.id/metesaribaru91" target="_blank" rel="noopener noreferrer"
+                   class="py-3 px-4 rounded-xl bg-caramel hover:bg-caramelHover text-white font-bold text-sm text-center flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Beli di Shopee</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Mete Ori",
+                category: "klasik",
+                categoryLabel: "Mete Klasik",
+                emoji: "🥜",
+                bgGradient: "from-amber-100 to-orange-100",
+                badgeColor: "bg-amber-100 text-amber-900",
+                shortDesc: "Kacang mete goreng original khas Wonogiri dengan rasa gurih alami, renyah, dan berbumbu pas tanpa menghilangkan manis asli biji mete.",
+                tag: "Terlaris"
+            },
+            {
+                id: 2,
+                name: "Mete Pedas Manis",
+                category: "klasik",
+                categoryLabel: "Mete Klasik",
+                emoji: "🌶️",
+                bgGradient: "from-red-100 to-amber-100",
+                badgeColor: "bg-red-100 text-red-900",
+                shortDesc: "Perpaduan sempurna gurihnya kacang mete Wonogiri dengan balutan bumbu karamel pedas manis yang bikin nagih di setiap gigitan.",
+                tag: "Favorit"
+            },
+            {
+                id: 3,
+                name: "Mete Durian",
+                category: "buah",
+                categoryLabel: "Mete Rasa Buah",
+                emoji: "🍈",
+                bgGradient: "from-yellow-100 to-amber-100",
+                badgeColor: "bg-yellow-100 text-yellow-900",
+                shortDesc: "Aroma dan cita rasa durian legit yang berpadu harmonis dengan renyahnya kacang mete goreng pilihan. Unik dan menggugah selera!",
+                tag: "Unik"
+            },
+            {
+                id: 4,
+                name: "Mete Mix Buah",
+                category: "buah",
+                categoryLabel: "Mete Rasa Buah",
+                emoji: "🍹",
+                bgGradient: "from-pink-100 via-yellow-100 to-green-100",
+                badgeColor: "bg-orange-100 text-orange-900",
+                shortDesc: "Kombinasi warna-warni aneka varian mete rasa buah dalam satu kemasan. Cocok untuk suguhan tamu maupun camilan ceria keluarga.",
+                tag: "Aneka Rasa"
+            },
+            {
+                id: 5,
+                name: "Mete Coklat",
+                category: "klasik",
+                categoryLabel: "Mete Klasik & Coklat",
+                emoji: "🍫",
+                bgGradient: "from-amber-200/70 to-stone-200",
+                badgeColor: "bg-amber-900/15 text-roast",
+                shortDesc: "Kacang mete goreng renyah berbalut rasa coklat manis yang kaya dan lembut. Sangat disukai anak-anak hingga orang dewasa.",
+                tag: "Manis Legit"
+            },
+            {
+                id: 6,
+                name: "Mete Strawberry",
+                category: "buah",
+                categoryLabel: "Mete Rasa Buah",
+                emoji: "🍓",
+                bgGradient: "from-pink-100 to-rose-100",
+                badgeColor: "bg-pink-100 text-pink-900",
+                shortDesc: "Sensasi manis segar buah strawberry yang membalut renyahnya kacang mete Wonogiri. Tampilan cantik dan rasa menyegarkan.",
+                tag: "Segar"
+            },
+            {
+                id: 7,
+                name: "Mete Anggur",
+                category: "buah",
+                categoryLabel: "Mete Rasa Buah",
+                emoji: "🍇",
+                bgGradient: "from-purple-100 to-indigo-100",
+                badgeColor: "bg-purple-100 text-purple-900",
+                shortDesc: "Kacang mete gurih dengan balutan rasa anggur manis harum yang unik, menciptakan pengalaman ngemil kacang mete yang berbeda.",
+                tag: "Varian Buah"
+            },
+            {
+                id: 8,
+                name: "Mete Blueberry",
+                category: "buah",
+                categoryLabel: "Mete Rasa Buah",
+                emoji: "🫐",
+                bgGradient: "from-blue-100 to-indigo-100",
+                badgeColor: "bg-blue-100 text-blue-900",
+                shortDesc: "Perpaduan rasa manis-asam khas blueberry yang elegan dengan kerenyahan kacang mete goreng berkualitas tinggi.",
+                tag: "Varian Buah"
+            },
+            {
+                id: 9,
+                name: "Mete Melon",
+                category: "buah",
+                categoryLabel: "Mete Rasa Buah",
+                emoji: "🍈",
+                bgGradient: "from-emerald-100 to-lime-100",
+                badgeColor: "bg-emerald-100 text-emerald-900",
+                shortDesc: "Harum manis buah melon segar menyelimuti setiap butir kacang mete goreng renyah. Ringan, manis, dan pas untuk teman santai.",
+                tag: "Varian Buah"
+            },
+            {
+                id: 10,
+                name: "Kacang Almond",
+                category: "lainnya",
+                categoryLabel: "Kacang & Oleh-Oleh",
+                emoji: "🌰",
+                bgGradient: "from-amber-100/80 to-stone-100",
+                badgeColor: "bg-leaf/15 text-leaf",
+                shortDesc: "Kacang almond pilihan yang renyah dan kaya nutrisi. Camilan sehat premium untuk menemani aktivitas sehari-hari.",
+                tag: "Camilan Sehat"
+            },
+            {
+                id: 11,
+                name: "Kurma Pilihan",
+                category: "lainnya",
+                categoryLabel: "Kacang & Oleh-Oleh",
+                emoji: "🌴",
+                bgGradient: "from-amber-200/60 to-orange-100",
+                badgeColor: "bg-leaf/15 text-leaf",
+                shortDesc: "Buah kurma berkualitas dengan tekstur lembut dan manis alami. Ideal untuk sajian keluarga, oleh-oleh, maupun hidangan spesial.",
+                tag: "Manis Alami"
+            },
+            {
+                id: 12,
+                name: "Kacang Pistachio",
+                category: "lainnya",
+                categoryLabel: "Kacang & Oleh-Oleh",
+                emoji: "🫛",
+                bgGradient: "from-lime-100 to-emerald-100",
+                badgeColor: "bg-leaf/15 text-leaf",
+                shortDesc: "Kacang pistachio panggang gurih yang mudah dikupas, renyah, dan bernutrisi tinggi sebagai pelengkap sajian kacang premium.",
+                tag: "Premium"
+            },
+            {
+                id: 13,
+                name: "Garam Himalayan",
+                category: "lainnya",
+                categoryLabel: "Produk Pendukung",
+                emoji: "🧂",
+                bgGradient: "from-rose-100 to-orange-50",
+                badgeColor: "bg-rose-100 text-rose-900",
+                shortDesc: "Garam mineral alami berwarna merah muda (pink salt) pilihan untuk kebutuhan memasak sehat keluarga Anda sehari-hari.",
+                tag: "Alami"
+            }
+        ];
+
+        const productGrid = document.getElementById('product-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('search-input');
+        const emptyState = document.getElementById('empty-state');
+        const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+        const modal = document.getElementById('product-modal');
+        const modalCardContent = document.getElementById('modal-card-content');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalBadge = document.getElementById('modal-badge');
+        const modalVisual = document.getElementById('modal-visual');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalWaLink = document.getElementById('modal-wa-link');
+
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        const highlightWords = [
+            "Renyah Gurih",
+            "Varian Buah Segar",
+            "Coklat Lumer",
+            "Pedas Manis",
+            "Durian Legit"
+        ];
+        let highlightIndex = 0;
+        const rotatingHighlightEl = document.getElementById('rotating-highlight');
+
+        if (rotatingHighlightEl) {
+            setInterval(() => {
+                rotatingHighlightEl.classList.remove('word-enter');
+                rotatingHighlightEl.classList.add('word-exit');
+
+                setTimeout(() => {
+                    highlightIndex = (highlightIndex + 1) % highlightWords.length;
+                    rotatingHighlightEl.textContent = highlightWords[highlightIndex];
+                    rotatingHighlightEl.classList.remove('word-exit');
+                    rotatingHighlightEl.classList.add('word-enter');
+                }, 340);
+            }, 2800);
+        }
+
+        const scrollProgressBar = document.getElementById('scroll-progress-bar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            if (scrollProgressBar) {
+                scrollProgressBar.style.width = `${scrollPercent}%`;
+            }
+        }, { passive: true });
+
+        const parallaxElements = document.querySelectorAll('.parallax-el');
+        window.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 768) return;
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const deltaX = e.clientX - centerX;
+            const deltaY = e.clientY - centerY;
+
+            parallaxElements.forEach(el => {
+                const speed = parseFloat(el.getAttribute('data-parallax')) || 0.03;
+                const moveX = deltaX * speed;
+                const moveY = deltaY * speed;
+                el.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+            });
+        }, { passive: true });
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        });
+
+        document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        function getWhatsAppUrl(productName) {
+            const text = `Halo METE SARI BARU, saya ingin bertanya tentang ketersediaan dan harga varian *${productName}*.`;
+            return `https://wa.me/6281226884506?text=${encodeURIComponent(text)}`;
+        }
+
+        function renderProducts() {
+            const filtered = products.filter(item => {
+                const matchCategory = currentCategory === 'all' || item.category === currentCategory;
+                const matchSearch = item.name.toLowerCase().includes(currentSearch.toLowerCase()) || 
+                                    item.shortDesc.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            productGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            filtered.forEach((product, idx) => {
+                const waLink = getWhatsAppUrl(product.name);
+                const card = document.createElement('article');
+                card.style.animationDelay = `${Math.min(idx * 55, 500)}ms`;
+                card.className = "product-card card-pop-in group bg-white rounded-3xl border border-roast/10 shadow-card hover:shadow-soft flex flex-col overflow-hidden";
+
+                card.innerHTML = `
+                    <div class="relative h-44 bg-gradient-to-br ${product.bgGradient} flex items-center justify-center p-6 cursor-pointer overflow-hidden" onclick="openProductModal(${product.id})">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold ${product.badgeColor} shadow-xs z-10">
+                            ${product.tag}
+                        </span>
+                        <button onclick="event.stopPropagation(); openProductModal(${product.id})" aria-label="Detail ${product.name}" 
+                                class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-roast flex items-center justify-center text-xs shadow-xs transition-transform group-hover:scale-110 z-10 cursor-pointer">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                        <div class="text-6xl transform group-hover:scale-115 group-hover:rotate-6 transition-transform duration-300 select-none drop-shadow-sm">
+                            ${product.emoji}
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-caramel">
+                                ${product.categoryLabel}
+                            </span>
+                            <h3 class="font-serif text-xl font-bold text-roast mt-0.5 group-hover:text-caramel transition-colors cursor-pointer" onclick="openProductModal(${product.id})">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-roast/75 mt-2 line-clamp-3 leading-relaxed">
+                                ${product.shortDesc}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-roast/10 flex items-center gap-2">
+                            <a href="${waLink}" target="_blank" rel="noopener noreferrer"
+                               class="flex-1 py-2.5 px-3 rounded-xl bg-leaf hover:bg-leafHover text-white font-bold text-xs text-center flex items-center justify-center gap-1.5 hover:scale-[1.02] transition-all">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>Tanya / Pesan</span>
+                            </a>
+                            <a href="https://shopee.co.id/metesaribaru91" target="_blank" rel="noopener noreferrer"
+                               title="Lihat di Shopee"
+                               class="py-2.5 px-3.5 rounded-xl bg-caramel/15 hover:bg-caramel text-caramel hover:text-white font-bold text-xs flex items-center justify-center gap-1 hover:scale-[1.02] transition-all">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span>Shopee</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('mousemove', (e) => {
+                    if (window.innerWidth < 768) return;
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rotateX = ((y / rect.height) - 0.5) * -7;
+                    const rotateY = ((x / rect.width) - 0.5) * 7;
+                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                });
+
+                productGrid.appendChild(card);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-roast', 'text-white', 'font-bold');
+                    b.classList.add('bg-white', 'text-roast', 'font-semibold');
+                });
+                btn.classList.remove('bg-white', 'text-roast', 'font-semibold');
+                btn.classList.add('bg-roast', 'text-white', 'font-bold');
+
+                currentCategory = btn.getAttribute('data-filter');
+                renderProducts();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderProducts();
+        });
+
+        resetFilterBtn.addEventListener('click', () => {
+            currentCategory = 'all';
+            currentSearch = '';
+            searchInput.value = '';
+            filterBtns.forEach(b => {
+                b.classList.remove('bg-roast', 'text-white', 'font-bold');
+                b.classList.add('bg-white', 'text-roast', 'font-semibold');
+            });
+            filterBtns[0].classList.remove('bg-white', 'text-roast', 'font-semibold');
+            filterBtns[0].classList.add('bg-roast', 'text-white', 'font-bold');
+            renderProducts();
+        });
+
+        window.openProductModal = function(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            modalBadge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 ${product.badgeColor}`;
+            modalBadge.textContent = `${product.categoryLabel} • ${product.tag}`;
+            modalVisual.className = `w-full h-36 rounded-2xl bg-gradient-to-br ${product.bgGradient} flex items-center justify-center text-6xl mb-4 border border-roast/10`;
+            modalVisual.innerHTML = `<span class="animate-float-slow inline-block">${product.emoji}</span>`;
+            modalTitle.textContent = product.name;
+            modalDesc.textContent = product.shortDesc;
+            modalWaLink.href = getWhatsAppUrl(product.name);
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modalCardContent.classList.remove('modal-spring-enter');
+            void modalCardContent.offsetWidth;
+            modalCardContent.classList.add('modal-spring-enter');
+        };
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        renderProducts();
+    </script>
+</body>
+</html>
